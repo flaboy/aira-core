@@ -13,6 +13,19 @@ type InfraConfig struct {
 	DB_DBNAME   string `cfg:"DB_DBNAME"`
 	DB_SCHEMA   string `cfg:"DB_SCHEMA"`
 
+	// PostgreSQL 可选 TLS 参数。未配置模式时保留本地连接的 disable 行为。
+	DB_SSLMODE         string `cfg:"DB_SSLMODE"`
+	DB_SSLROOTCERT     string `cfg:"DB_SSLROOTCERT"`
+	DB_SSLCERT         string `cfg:"DB_SSLCERT"`
+	DB_SSLKEY          string `cfg:"DB_SSLKEY"`
+	DB_TLS_SERVER_NAME string `cfg:"DB_TLS_SERVER_NAME"`
+
+	// 可选连接池限制。非正值保留 database/sql 默认行为。
+	DB_MAX_OPEN_CONNS         int `cfg:"DB_MAX_OPEN_CONNS"`
+	DB_MAX_IDLE_CONNS         int `cfg:"DB_MAX_IDLE_CONNS"`
+	DB_CONN_MAX_LIFETIME_SEC  int `cfg:"DB_CONN_MAX_LIFETIME_SEC"`
+	DB_CONN_MAX_IDLE_TIME_SEC int `cfg:"DB_CONN_MAX_IDLE_TIME_SEC"`
+
 	// Redis配置
 	RedisAddr     string `cfg:"REDIS_ADDR" default:"localhost:6379"`
 	RedisPassword string `cfg:"REDIS_PASSWORD" default:""`
